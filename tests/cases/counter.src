@@ -1,0 +1,14 @@
+.ippcode23
+DEFVAR GF@counter
+DEFVAR GF@result
+MOVE GF@counter int@0
+MOVE GF@result int@0
+LABEL loop
+JUMPIFEQ end GF@counter int@5
+ADD GF@result GF@result int@2
+WRITE GF@result
+WRITE string@\092
+ADD GF@counter GF@counter int@1
+JUMP loop
+LABEL end
+WRITE string@done

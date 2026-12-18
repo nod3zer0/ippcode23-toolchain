@@ -1,0 +1,56 @@
+#!/usr/bin/env bash
+# ipp23 toolchain driver: parse IPPcode23 source to XML, then interpret it.
+#
+# Usage: ipp23 [--input FILE] [SOURCEFILE]
+#   SOURCEFILE: file with IPPcode23 source; "-" or omitted reads stdin.
+#   --input FILE: file with program input (stdin used when omitted).
+set -u
+SELF_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+input_args=()
+source_args=()
+while [ $# -gt 0 ]; do
+    case "$1" in
+        --input)
+            [ $# -ge 2 ] || { echo "ipp23: --input requires an argument" >&2; exit 10; }
+            input_args+=(--input "$2")
+            shift 2
+            ;;
+        -h|--help)
+            echo "usage: ipp23 [--input FILE] [SOURCEFILE]"
+            echo "  SOURCEFILE         IPPcode23 source file ('-' or omitted: stdin)"
+            echo "  --input FILE       file with inputs for interpretation (default: stdin)"
+            exit 0
+            ;;
+        -*)
+            echo "ipp23: unknown option $1" >&2
+            exit 10
+            ;;
+        *)
+            source_args+=("$1")
+            shift
+            ;;
+    esac
+done
+
+src="/dev/stdin"
+if [ "${#source_args[@]}" -gt 0 ]; then
+    case "${source_args[0]}" in
+        -) src="/dev/stdin" ;;
+        *) src="${source_args[0]}" ;;
+    esac
+fi
+
+XML_TMP="$(mktemp "${TMPDIR:-/tmp}/ipp23-XXXXXX.xml")"
+trap 'rm -f "$XML_TMP"' EXIT
+
+PHP_BIN="${PHP_BIN:-php}"
+PHP_FLAGS="${PHP_FLAGS:-}"
+# shellcheck disable=SC2086
+"$PHP_BIN" $PHP_FLAGS "$SELF_DIR/parse.php" < "$src" > "$XML_TMP" || exit $?
+
+if [ "${#input_args[@]}" -gt 0 ]; then
+    exec python3 "$SELF_DIR/interpret.py" --source "$XML_TMP" --input "${input_args[1]}"
+else
+    exec python3 "$SELF_DIR/interpret.py" --source "$XML_TMP"
+fi

@@ -1,0 +1,4 @@
+.ippcode23
+DEFVAR GF@a
+DEFVAR GF@r
+IDIV GF@r GF@a int@0

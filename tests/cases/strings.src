@@ -1,0 +1,23 @@
+.ippcode23
+# String operations: concat, strlen, getchar, setchar, stri2int.
+DEFVAR GF@word
+DEFVAR GF@len
+DEFVAR GF@third
+DEFVAR GF@num
+MOVE GF@word string@IPPcode
+DEFVAR GF@suffix
+MOVE GF@suffix string@23
+CONCAT GF@word GF@word GF@suffix
+WRITE GF@word
+WRITE string@\010
+STRLEN GF@len GF@word
+WRITE GF@len
+WRITE string@\010
+GETCHAR GF@third GF@word int@2
+WRITE GF@third
+WRITE string@\010
+SETCHAR GF@word int@0 string@A
+WRITE GF@word
+WRITE string@\010
+STRI2INT GF@num GF@word int@0
+WRITE GF@num

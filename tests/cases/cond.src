@@ -1,0 +1,14 @@
+.ippcode23
+# Branches on a comparison of two literals of the same type.
+DEFVAR GF@a
+MOVE GF@a int@1
+DEFVAR GF@b
+MOVE GF@b int@2
+DEFVAR GF@msg
+JUMPIFNEQ elselabel GF@a GF@b
+MOVE GF@msg string@equal
+JUMP print
+LABEL elselabel
+MOVE GF@msg string@different
+LABEL print
+WRITE GF@msg

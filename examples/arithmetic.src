@@ -1,0 +1,19 @@
+.ippcode23
+# Reads two integers, prints sum, product, and integer division.
+# Try: bin/ipp23 --input input.txt examples/arithmetic.src
+DEFVAR GF@a
+DEFVAR GF@b
+DEFVAR GF@result
+READ GF@a int
+READ GF@b int
+ADD GF@result GF@a GF@b
+WRITE GF@result
+WRITE string@\010
+MUL GF@result GF@a GF@b
+WRITE GF@result
+WRITE string@\010
+IDIV GF@result GF@a GF@b
+WRITE GF@result
+WRITE string@\010
+SUB GF@result GF@a GF@b
+WRITE GF@result

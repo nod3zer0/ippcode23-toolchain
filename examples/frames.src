@@ -1,0 +1,22 @@
+.ippcode23
+# Demonstrates CALL/RETURN and temporary/local frame handling.
+DEFVAR GF@message
+MOVE GF@message string@global
+JUMP main
+LABEL helper
+CREATEFRAME
+DEFVAR TF@temp
+MOVE TF@temp string@temporary
+PUSHFRAME
+DEFVAR LF@local
+MOVE LF@local string@local
+WRITE LF@local
+WRITE string@\010
+POPFRAME
+WRITE TF@temp
+WRITE string@\010
+RETURN
+LABEL main
+CALL helper
+WRITE GF@message
+WRITE string@\010

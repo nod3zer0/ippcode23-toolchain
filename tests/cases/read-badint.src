@@ -1,0 +1,7 @@
+.ippcode23
+# Invalid integer input makes READ store nil (per IPPcode23 semantics).
+DEFVAR GF@a
+DEFVAR GF@t
+READ GF@a int
+TYPE GF@t GF@a
+WRITE GF@t
